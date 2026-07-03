@@ -18,7 +18,8 @@ A machine learning web app that predicts house sale prices based on key features
 
 ## 📸 Screenshots
 
-!Feature Importance: (Feature_importance.png)
+Feature Importance: <img width="1500" height="900" alt="Feature_importance" src="https://github.com/user-attachments/assets/b5e20211-a279-4f40-bcc6-190292ab9ae0" />
+
 
 ---
 
