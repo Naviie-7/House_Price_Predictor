@@ -18,7 +18,7 @@ A machine learning web app that predicts house sale prices based on key features
 
 ## 📸 Screenshots
 
-Feature Importance: <img width="1500" height="900" alt="Feature_importance" src="https://github.com/user-attachments/assets/b5e20211-a279-4f40-bcc6-190292ab9ae0" />
+**Feature Importance:** <img width="1500" height="900" alt="Feature_importance" src="https://github.com/user-attachments/assets/b5e20211-a279-4f40-bcc6-190292ab9ae0" />
 
 
 ---
@@ -33,8 +33,8 @@ Feature Importance: <img width="1500" height="900" alt="Feature_importance" src=
 ## 📁 Project Structure
 
 house-price-predictor/
-├── app.py               # Streamlit app
-├── model.pkl            # Trained model
+├── app.py              
+├── model.pkl        
 ├── Feature_importance.png
 ├── Model_metrics.txt
 └── HousePricePredictor.ipynb
