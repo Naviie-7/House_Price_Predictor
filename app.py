@@ -1,48 +1,32 @@
 
-import streamlit as st
-import numpy as np
+from pathlib import Path
 import pickle
+import numpy as np
+import streamlit as st
 
-with open("model.pkl", "rb") as f:
-    model_data=pickle.load(f)
-
-coefficients=model_data["coefficients"]
-feature_names=model_data["feature_names"]
-train_medians = model_data["train_medians"]
+with open(Path(__file__).parent / "model.pkl", "rb") as f:
+    m = pickle.load(f)
 
 st.title("🏠 House Price Predictor")
-st.write("Fill in the details below to get an estimated sale price.")
+st.write("Estimates sale prices for homes in Ames, Iowa (2006–2010 data).")
 
-gr_liv_area=st.slider("Above Ground Living Area (sq ft)", 300, 5000, 1500)
-overall_qual=st.slider("Overall Quality (1-10)", 1, 10, 5)
-year_built=st.slider("Year Built", 1870, 2026, 2000)
-garage_cars=st.slider("Garage Capacity (cars)", 0, 4, 2)
-total_sf=st.slider("Total square footage", 500, 8000, 2000)
+area = st.slider("Above-ground living area (sq ft)", 300, 5000, 1500)
+basement = st.slider("Basement area (sq ft)", 0, 3000, 900)
+quality = st.slider("Overall quality (1-10)", 1, 10, 5)
+year = st.slider("Year built", 1872, 2010, 2000)
+cars = st.slider("Garage capacity (cars)", 0, 4, 2)
 
-if st.button("Predict Price", type="primary", use_container_width=True):
-    input_values = train_medians.copy()
+if st.button("Predict Price", type="primary", width="stretch"):
+    x = m["train_medians"].copy()
+    inputs = {"GrLivArea": area, "TotalBsmtSF": basement,
+              "TotalSF": area + basement, "OverallQual": quality,
+              "YearBuilt": year, "HouseAge": max(2008 - year, 0),
+              "GarageCars": cars}
+    for name, value in inputs.items():
+        if name in m["log_cols"]:
+            value = np.log1p(value)
+        x[m["feature_names"].index(name)] = value
 
-    input_values[feature_names.index("GrLivArea")]   = gr_liv_area
-    input_values[feature_names.index("OverallQual")] = overall_qual
-    input_values[feature_names.index("YearBuilt")]   = year_built
-    input_values[feature_names.index("GarageCars")]  = garage_cars
-    input_values[feature_names.index("TotalSF")]     = total_sf
-
-    input_with_bias=np.r_[1, input_values]
-
-    log_price=np.dot(input_with_bias, coefficients)
-    price=log_price
-
-    st.markdown(
-        f"""
-        <div style='text-align: center; padding: 30px; background-color: #1e1e2e;
-        border-radius: 12px; margin-top: 20px;'>
-            <p style='color: gray; font-size: 16px;'>Estimated Sale Price</p>
-            <h1 style='color: #ff4b4b; font-size: 56px;'>${price:,.2f}</h1>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-    st.markdown("---")
-    st.caption("Model: Linear Regression | Dataset: Ames Housing")
+    price = np.expm1(np.r_[1, x] @ m["coefficients"])
+    st.metric("Estimated sale price", f"${price:,.0f}")
+    st.caption("Model: Ridge Regression | Dataset: Ames Housing")

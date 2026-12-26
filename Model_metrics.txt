@@ -1,0 +1,4 @@
+Ridge (test set)
+RMSE (log): 0.1355
+R²: 0.8870
+MAE: $17,345
