@@ -1,6 +1,11 @@
 # 🏠 House Price Predictor
 
 A machine learning web app that predicts house sale prices based on key features like living area, quality, and year built.
+| Test metric | Score |
+|---|---|
+| R² | 0.887 |
+| RMSE (log price) | 0.1355 |
+| MAE | $17,345 |
 
 **Live App: (https://huggingface.co/spaces/Naviie/House_Price_Predictor_adv)**
 
